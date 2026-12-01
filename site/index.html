@@ -140,6 +140,12 @@
   .trust { font-family: var(--font-mono); font-size: 12.5px; color: var(--ink-3); letter-spacing: .3px; }
   .avail { margin: 0; max-width: 280px; color: var(--ink-2); font-size: 15px; line-height: 1.4; text-align: center; }
   .win-note { margin: 0; max-width: 36em; color: var(--ink-2); font-size: 14px; line-height: 1.45; text-align: center; }
+  .linux-pkgs { width: min(100%, 640px); max-width: 100%; min-width: 0; margin: 4px 0 0; text-align: left; }
+  .linux-pkgs-k { margin: 0 0 4px; color: var(--ink-3); font-size: 13px; }
+  .linux-arch { margin: 8px 0 0; color: var(--ink-2); font-size: 13px; font-weight: 600; }
+  .linux-pkg { display: flex; align-items: center; gap: 10px; min-height: 44px; min-width: 0; color: var(--accent-ink); text-decoration: none; }
+  .linux-pkg-kind { flex: 0 0 4.6em; font-weight: 600; color: var(--ink); }
+  .linux-pkg-name { font-family: var(--font-mono); font-size: 12.5px; overflow-wrap: anywhere; }
   #features .win-note { text-align: left; }
   .path { list-style: none; margin: 0 0 28px; padding: 0; counter-reset: path; max-width: 720px; }
   .path li { counter-increment: path; position: relative; padding: 0 0 12px 36px; color: var(--ink-2); font-size: 15px; line-height: 1.5; }
@@ -673,6 +679,10 @@
       <a class="pill ghost phone-only" hidden href="https://github.com/layatai/cairn-app" target="_blank" rel="noopener">Star on GitHub</a>
       <a class="pill ghost" id="tourBtn" href="#stage">Take the 60-second tour ↓</a>
     </div>
+    <div class="linux-pkgs" hidden>
+      <p class="linux-pkgs-k">Linux packages</p>
+      <div data-linux-pkgs></div>
+    </div>
     <div class="trust">Your own AI agents · No account · Notarized on macOS · Free</div>
     <p class="win-note" hidden>Windows may warn on first open. Choose More info, then Run anyway. The installer isn't code-signed.</p>
   </div>
@@ -690,6 +700,10 @@
       <p class="avail phone-only" hidden>Available for macOS, Windows, Linux</p>
       <a class="pill ghost phone-only" hidden href="https://github.com/layatai/cairn-app" target="_blank" rel="noopener">Star on GitHub</a>
       <a class="pill ghost" href="#terminal">Install the terminal UI</a>
+    </div>
+    <div class="linux-pkgs" hidden>
+      <p class="linux-pkgs-k">Linux packages</p>
+      <div data-linux-pkgs></div>
     </div>
     <div class="trust">Your own AI agents · No account · Notarized on macOS · Free</div>
     <p class="win-note" hidden>Windows may warn on first open. Choose More info, then Run anyway. The installer isn't code-signed.</p>
@@ -766,6 +780,10 @@
       <p class="avail phone-only" hidden>Available for macOS, Windows, Linux</p>
       <a class="pill ghost phone-only" hidden href="https://github.com/layatai/cairn-app" target="_blank" rel="noopener">Star on GitHub</a>
       <a class="pill ghost" href="#terminal">Install the terminal UI</a>
+    </div>
+    <div class="linux-pkgs" hidden>
+      <p class="linux-pkgs-k">Linux packages</p>
+      <div data-linux-pkgs></div>
     </div>
     <div class="trust">Your own AI agents · No account · Notarized on macOS · Free</div>
     <p class="win-note" hidden>Windows may warn on first open. Choose More info, then Run anyway. The installer isn't code-signed.</p>
@@ -979,6 +997,57 @@
     const hit = assets.find((asset) => pattern.test(asset.name));
     return hit ? hit.browser_download_url : null;
   }
+  const LINUX_PKGS = {
+    x64: [
+      ['AppImage', /_amd64\.AppImage$/i],
+      ['deb', /_amd64\.deb$/i],
+      ['rpm', /\.x86_64\.rpm$/i],
+    ],
+    arm: [
+      ['AppImage', /_aarch64\.AppImage$/i],
+      ['deb', /_arm64\.deb$/i],
+      ['rpm', /aarch64\.rpm$/i],
+    ],
+  };
+  function renderLinuxPkgs(assets, arch) {
+    const keys = arch === 'arm' || arch === 'x64' ? [arch] : ['x64', 'arm'];
+    const labels = { x64: 'x64', arm: 'ARM64' };
+    const groups = keys.map((key) => ({
+      label: labels[key],
+      items: LINUX_PKGS[key].map(([kind, pattern]) => {
+        const hit = assets.find((asset) => pattern.test(asset.name));
+        return hit ? { kind, name: hit.name, url: hit.browser_download_url } : null;
+      }).filter(Boolean),
+    })).filter((group) => group.items.length);
+    if (!groups.length) return;
+    document.querySelectorAll('[data-linux-pkgs]').forEach((root) => {
+      root.replaceChildren();
+      for (const group of groups) {
+        if (groups.length > 1) {
+          const heading = document.createElement('p');
+          heading.className = 'linux-arch';
+          heading.textContent = group.label;
+          root.appendChild(heading);
+        }
+        for (const item of group.items) {
+          const link = document.createElement('a');
+          link.className = 'linux-pkg';
+          link.href = item.url;
+          link.target = '_blank';
+          link.rel = 'noopener';
+          const kind = document.createElement('span');
+          kind.className = 'linux-pkg-kind';
+          kind.textContent = item.kind;
+          const name = document.createElement('span');
+          name.className = 'linux-pkg-name';
+          name.textContent = item.name;
+          link.append(kind, name);
+          root.appendChild(link);
+        }
+      }
+      root.closest('.linux-pkgs')?.removeAttribute('hidden');
+    });
+  }
 
   if (!isPhone) Promise.all([
     detectArch(),
@@ -994,6 +1063,7 @@
     else if (isWin && arch === 'x64') url = pickAsset(rel.assets, /_x64-setup\.exe$/i);
     else if (isLinux && arch === 'arm') url = pickAsset(rel.assets, /_aarch64\.AppImage$/i);
     else if (isLinux && arch === 'x64') url = pickAsset(rel.assets, /_amd64\.AppImage$/i);
+    if (isLinux) renderLinuxPkgs(rel.assets, arch);
     if (!url) return;
     document.querySelectorAll('[data-dl="auto"]').forEach((a) => { a.href = url; });
   }).catch(() => {});
