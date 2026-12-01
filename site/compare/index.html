@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Compare Git clients — Cairn</title>
+<meta name="description" content="What Cairn, GitHub Desktop, Fork, and GitKraken Desktop say about price, accounts, and operating systems." />
+<link rel="canonical" href="https://layatai.github.io/cairn-app/compare/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Cairn" />
+<meta property="og:title" content="Compare Git clients — Cairn" />
+<meta property="og:description" content="What Cairn, GitHub Desktop, Fork, and GitKraken Desktop say about price, accounts, and operating systems." />
+<meta property="og:url" content="https://layatai.github.io/cairn-app/compare/" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0%200%2024%2024' fill='none' stroke='%235fd08a' stroke-width='2.4'%3E%3Ccircle cx='6' cy='6' r='2.4'/%3E%3Ccircle cx='6' cy='18' r='2.4'/%3E%3Ccircle cx='18' cy='12' r='2.4'/%3E%3Cpath d='M6%208.4v7.2M8.4%2018H12a4%204%200%200%200%204-4'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'" />
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" /></noscript>
+<style>
+  :root {
+    --bg: #1e221c; --surface: #262c24; --border: #3c4636; --ink: #f0f3e8;
+    --ink-2: #ccd3c1; --ink-3: #adb89e; --accent: #5fd08a;
+    --font-ui: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.6 var(--font-ui); }
+  a { color: #b7ebc9; }
+  .site-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 8px 16px; border-bottom: 1px solid var(--border); }
+  .site-nav a { text-decoration: none; }
+  .brand, .nav-link, .nav-dl, footer a { display: inline-flex; align-items: center; min-height: 44px; }
+  .brand { color: var(--ink); font-weight: 700; gap: 8px; }
+  .nav-actions { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .nav-link { color: var(--ink-2); }
+  .nav-dl { background: var(--accent); color: #0b140c; font-weight: 600; padding: 0 14px; border-radius: 9px; }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: clamp(28px, 4vw, 40px); letter-spacing: -.6px; line-height: 1.15; margin: 0 0 12px; }
+  h2 { font-size: 22px; margin: 36px 0 8px; }
+  p { color: var(--ink-2); }
+  .wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 640px; }
+  th, td { text-align: left; vertical-align: top; padding: 12px; border-bottom: 1px solid var(--border); }
+  th { color: var(--ink-3); font-weight: 600; font-size: 12px; letter-spacing: .4px; text-transform: uppercase; }
+  td:first-child, th:first-child { color: var(--ink); font-weight: 600; }
+  .sources { padding-left: 18px; }
+  .sources li { margin: 0 0 8px; color: var(--ink-2); }
+  footer { max-width: 980px; margin: 0 auto; padding: 0 16px 40px; color: var(--ink-3); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  footer a { color: var(--ink-2); }
+</style>
+</head>
+<body>
+<nav class="site-nav">
+  <a class="brand" href="../">Cairn</a>
+  <div class="nav-actions">
+    <a class="nav-link" href="../">Home</a>
+    <a class="nav-link" href="../guide.html">Guide</a>
+    <a class="nav-link" href="https://github.com/layatai/cairn-app" target="_blank" rel="noopener">GitHub</a>
+    <a class="nav-dl" href="https://github.com/layatai/cairn-app/releases/latest" target="_blank" rel="noopener">↓ Download</a>
+  </div>
+</nav>
+<main>
+  <h1>Four Git clients, from their own pages</h1>
+  <p>Cairn, GitHub Desktop, Fork, and GitKraken Desktop are Git clients. The notes below are what each product's own site or docs said on 1 Dec 2026. This is not a ranking.</p>
+
+  <h2 id="price">Price and account</h2>
+  <div class="wrap">
+    <table>
+      <thead>
+        <tr><th></th><th>What they say</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Cairn</td>
+          <td>Free to download and use. No Cairn account and no sign-up.</td>
+        </tr>
+        <tr>
+          <td>GitHub Desktop</td>
+          <td>GitHub publishes the app and its source. The source license grants use free of charge. The install docs describe connecting a GitHub account if you have one.</td>
+        </tr>
+        <tr>
+          <td>Fork</td>
+          <td>$59.99, with a free evaluation. The license is a one-time purchase for one user on up to three machines, for personal and commercial use.</td>
+        </tr>
+        <tr>
+          <td>GitKraken Desktop</td>
+          <td>The Community plan is free for local repositories and public remotes. Paid plans add private repositories and other features. Accounts are email-based, and a new account starts a 14-day trial of paid features.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="systems">Operating systems</h2>
+  <div class="wrap">
+    <table>
+      <thead>
+        <tr><th></th><th>What they say</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Cairn</td>
+          <td>v0.6.85 ships macOS Apple Silicon and Intel builds (signed and notarized), Windows x64 and ARM64 installers (not code-signed), and Linux x64 and ARM64 AppImage, deb, and rpm packages.</td>
+        </tr>
+        <tr>
+          <td>GitHub Desktop</td>
+          <td>GitHub's docs support macOS 12.0 or later and Windows 10 64-bit or later. The project README says Linux is not officially supported. A separate community fork publishes Linux builds.</td>
+        </tr>
+        <tr>
+          <td>Fork</td>
+          <td>The product site offers Fork for Mac and Windows.</td>
+        </tr>
+        <tr>
+          <td>GitKraken Desktop</td>
+          <td>Windows 10 or later, macOS 13 or later for Intel and Apple silicon, and Linux packages for Ubuntu 18.04 LTS or later, Debian 10 or later, RHEL 8 or later, and Fedora 39 or later. Linux ARM packages are marked as a preview.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="agents">Agent CLIs</h2>
+  <div class="wrap">
+    <table>
+      <thead>
+        <tr><th></th><th>What they say</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Cairn</td>
+          <td>The site says AI review uses the Claude Code, Codex, and Gemini CLIs installed on your machine.</td>
+        </tr>
+        <tr>
+          <td>GitHub Desktop</td>
+          <td>The Desktop docs cited here describe the Git client. They do not describe review with Claude Code, Codex, or Gemini.</td>
+        </tr>
+        <tr>
+          <td>Fork</td>
+          <td>The Fork pages cited here describe the Git client and its license. They do not describe those agent CLIs.</td>
+        </tr>
+        <tr>
+          <td>GitKraken Desktop</td>
+          <td>GitKraken's Desktop FAQ says you can run Claude Code, Codex CLI, and Copilot CLI from the app. Paid plans also include GitKraken AI credits.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="sources">Sources</h2>
+  <ul class="sources">
+    <li>Cairn site and <a href="https://github.com/layatai/cairn-app/releases/tag/v0.6.85">v0.6.85 release notes</a>.</li>
+    <li><a href="https://docs.github.com/en/desktop/overview/supported-operating-systems-for-github-desktop">Supported operating systems for GitHub Desktop</a>, the <a href="https://github.com/desktop/desktop/blob/development/README.md">desktop/desktop README</a>, its <a href="https://github.com/desktop/desktop/blob/development/LICENSE">MIT license</a>, and <a href="https://docs.github.com/en/desktop/installing-and-authenticating-to-github-desktop/installing-github-desktop">Installing GitHub Desktop</a>.</li>
+    <li><a href="https://www.fork.dev/">Fork</a> and <a href="https://www.fork.dev/buy">Fork pricing</a>.</li>
+    <li><a href="https://www.gitkraken.com/download">GitKraken Desktop download</a>, <a href="https://www.gitkraken.com/pricing">pricing</a>, the <a href="https://help.gitkraken.com/gitkraken-desktop/faq/">Desktop FAQ</a>, and the <a href="https://help.gitkraken.com/gk-dev/gk-dev-faq/">accounts FAQ</a>.</li>
+  </ul>
+</main>
+<footer>
+  <span>© Cairn</span>
+  <span><a href="../">Home</a> · <a href="../guide.html">Guide</a> · <a href="https://github.com/layatai/cairn-app" target="_blank" rel="noopener">GitHub</a></span>
+</footer>
+</body>
+</html>
