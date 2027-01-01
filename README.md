@@ -15,6 +15,7 @@ TypeScript.
 This repository publishes the desktop installers, standalone TUI packages,
 Cairn Server packages, and the [Cairn website](https://layatai.github.io/cairn-app/).
 A separate Linux AMD64 Docker image is published for the web UI; see below.
+Linux ARM64 is not included in that image.
 
 ## Screenshots
 
@@ -115,10 +116,17 @@ deploying Cairn Server over SSH to a Docker host.
 ## Run Cairn with Docker
 
 Docker Hub publishes `layatai/cairn-web` for Linux AMD64. This page pins
-`0.6.66`, the newest tag there at the time of the v0.6.85 site update. Docker
-Hub has no `0.6.85` image. The image keeps repositories and user configuration
-in named volumes and binds to localhost by default. The first start installs
-the common agent CLI toolset and can take one or two minutes.
+`0.6.66`, which is still the newest tag on Docker Hub (`latest` is the same
+image, uploaded 22 Oct 2026). Docker Hub has no `0.6.85` or `0.6.90` image.
+Newer version tags will appear after the `layatai/gitui` Docker workflow is
+enabled with Docker Hub credentials and a complete stable release is published.
+The image keeps repositories and user configuration in named volumes and binds
+to localhost by default. The first start installs the common agent CLI toolset
+and can take one or two minutes.
+
+Linux ARM64 is not supported by the published image. On an ARM64 Linux host,
+use the native Cairn Server package for that architecture instead of this
+container.
 
 ```bash
 CAIRN_DOCKER_PASSWORD="$(openssl rand -hex 12)"
@@ -135,6 +143,35 @@ printf 'Open http://127.0.0.1:8080 and sign in as cairn with password: %s\n' "$C
 ```
 
 Use a TLS reverse proxy before exposing Cairn beyond localhost.
+
+### Upgrade the Docker image and keep named volumes
+
+Repositories live in `cairn-workspace`. Git configuration, agent auth, and
+shell history live in `cairn-home`. Recreating the container with those same
+volume names keeps that data. Restore `CAIRN_PASS` from the existing container
+before stopping it, and abort if that value is empty.
+
+```bash
+CAIRN_DOCKER_PASSWORD="$(docker inspect cairn --format '{{range .Config.Env}}{{println .}}{{end}}' | sed -n 's/^CAIRN_PASS=//p')"
+test -n "$CAIRN_DOCKER_PASSWORD" || { echo "CAIRN_PASS is missing from the existing cairn container" >&2; exit 1; }
+docker pull docker.io/layatai/cairn-web:0.6.66
+docker stop cairn
+docker rm cairn
+docker run -d \
+  --name cairn \
+  --restart unless-stopped \
+  -p 127.0.0.1:8080:8080 \
+  -e CAIRN_USER=cairn \
+  -e CAIRN_PASS="$CAIRN_DOCKER_PASSWORD" \
+  -v cairn-workspace:/workspace \
+  -v cairn-home:/home/cairn \
+  docker.io/layatai/cairn-web:0.6.66
+```
+
+When a newer tag is published, replace `0.6.66` with that version. `docker rm`
+does not delete named volumes. Do not add `-v` to `docker rm`, and do not run
+`docker volume rm cairn-workspace` or `docker volume rm cairn-home`, unless you
+intend to erase the workspace.
 
 ## Features
 
