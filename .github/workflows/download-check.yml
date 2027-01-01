@@ -1,0 +1,37 @@
+name: Check advertised downloads
+
+on:
+  schedule:
+    # Daily at 03:17 UTC. GitHub notifies the maintainer when a scheduled run fails,
+    # if Actions failure notifications are enabled for the account or repository.
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  downloads:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify every advertised package and checksum
+        id: check
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set +e
+          python3 .github/workflows/check_downloads.py --mode schedule | tee download-check.log
+          status=${PIPESTATUS[0]}
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          exit "$status"
+      - name: Open or update a tracking issue
+        if: failure()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CHECK_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          CHECK_SUMMARY: The daily advertised-download check failed. See the workflow log for the missing packages or checksum files.
+        run: python3 .github/workflows/notify_download_failure.py

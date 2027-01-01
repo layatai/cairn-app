@@ -1,0 +1,141 @@
+{
+  "repository": "layatai/cairn-app",
+  "pages_base": "https://layatai.github.io/cairn-app",
+  "notes": [
+    "Data-driven list of downloads the site and README advertise.",
+    "Each entry is checked with HTTP HEAD and redirects; the final status must be 200.",
+    "latest_asset is matched against the current GitHub latest release, then that asset URL is headed.",
+    "required_for_deploy false means a miss is reported and fails the daily schedule, but does not block Pages.",
+    "v0.6.90 latest is Apple Silicon macOS only. The site still points every platform at releases/latest, so Windows, Linux, Intel Mac, Linux/Windows TUI, and Cairn Server latest URLs 404.",
+    "Blocking deploys on those misses would freeze today's main until issue #9 lands per-platform fallbacks or a complete release is published.",
+    "After #9, point the advisory rows at the newest compatible release URLs the site then advertises and set required_for_deploy to true."
+  ],
+  "downloads": [
+    {
+      "id": "pages-install-sh",
+      "platform": "macOS, Linux, WSL2",
+      "kind": "installer",
+      "url": "https://layatai.github.io/cairn-app/install.sh",
+      "required_for_deploy": true
+    },
+    {
+      "id": "pages-install-ps1",
+      "platform": "Windows",
+      "kind": "installer",
+      "url": "https://layatai.github.io/cairn-app/install.ps1",
+      "required_for_deploy": true
+    },
+    {
+      "id": "desktop-macos-apple-silicon",
+      "platform": "macOS Apple Silicon",
+      "kind": "package",
+      "latest_asset": "Cairn_*_aarch64.dmg",
+      "required_for_deploy": true
+    },
+    {
+      "id": "desktop-macos-intel",
+      "platform": "macOS Intel",
+      "kind": "package",
+      "latest_asset": "Cairn_*_x64.dmg",
+      "required_for_deploy": false
+    },
+    {
+      "id": "desktop-windows-x64",
+      "platform": "Windows x64",
+      "kind": "package",
+      "latest_asset": "Cairn_*_x64-setup.exe",
+      "required_for_deploy": false
+    },
+    {
+      "id": "desktop-windows-arm64",
+      "platform": "Windows ARM64",
+      "kind": "package",
+      "latest_asset": "Cairn_*_arm64-setup.exe",
+      "required_for_deploy": false
+    },
+    {
+      "id": "desktop-linux-x64",
+      "platform": "Linux x64",
+      "kind": "package",
+      "latest_asset": "Cairn_*_amd64.AppImage",
+      "required_for_deploy": false
+    },
+    {
+      "id": "desktop-linux-arm64",
+      "platform": "Linux ARM64",
+      "kind": "package",
+      "latest_asset": "Cairn_*_aarch64.AppImage",
+      "required_for_deploy": false
+    },
+    {
+      "id": "tui-macos",
+      "platform": "macOS",
+      "kind": "package",
+      "latest_asset": "cairn-tui-darwin-universal.tar.gz",
+      "required_for_deploy": true
+    },
+    {
+      "id": "tui-linux-x64",
+      "platform": "Linux x64",
+      "kind": "package",
+      "url": "https://github.com/layatai/cairn-app/releases/latest/download/cairn-tui-linux-x64.tar.gz",
+      "required_for_deploy": false
+    },
+    {
+      "id": "tui-linux-arm64",
+      "platform": "Linux ARM64",
+      "kind": "package",
+      "url": "https://github.com/layatai/cairn-app/releases/latest/download/cairn-tui-linux-arm64.tar.gz",
+      "required_for_deploy": false
+    },
+    {
+      "id": "tui-windows-x64",
+      "platform": "Windows x64",
+      "kind": "package",
+      "url": "https://github.com/layatai/cairn-app/releases/latest/download/cairn-tui-windows-x64.zip",
+      "required_for_deploy": false
+    },
+    {
+      "id": "tui-windows-arm64",
+      "platform": "Windows ARM64",
+      "kind": "package",
+      "url": "https://github.com/layatai/cairn-app/releases/latest/download/cairn-tui-windows-arm64.zip",
+      "required_for_deploy": false
+    },
+    {
+      "id": "tui-checksums",
+      "platform": "all TUI platforms",
+      "kind": "checksum",
+      "url": "https://github.com/layatai/cairn-app/releases/latest/download/cairn-tui-checksums.txt",
+      "required_for_deploy": true
+    },
+    {
+      "id": "server-macos",
+      "platform": "macOS",
+      "kind": "package",
+      "url": "https://github.com/layatai/cairn-app/releases/latest/download/cairn-server-darwin-universal.tar.gz",
+      "required_for_deploy": false
+    },
+    {
+      "id": "server-linux-x64",
+      "platform": "Linux x64",
+      "kind": "package",
+      "url": "https://github.com/layatai/cairn-app/releases/latest/download/cairn-server-linux-x64.tar.gz",
+      "required_for_deploy": false
+    },
+    {
+      "id": "server-linux-arm64",
+      "platform": "Linux ARM64",
+      "kind": "package",
+      "url": "https://github.com/layatai/cairn-app/releases/latest/download/cairn-server-linux-arm64.tar.gz",
+      "required_for_deploy": false
+    },
+    {
+      "id": "server-checksums",
+      "platform": "all server platforms",
+      "kind": "checksum",
+      "url": "https://github.com/layatai/cairn-app/releases/latest/download/cairn-server-checksums.txt",
+      "required_for_deploy": false
+    }
+  ]
+}
