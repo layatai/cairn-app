@@ -187,8 +187,48 @@ Use a TLS reverse proxy before exposing Cairn beyond localhost.
 
 ## Integrity
 
-- GitHub records a SHA-256 digest on each release asset. Use the digest shown
-  on the release page to check a download.
+Verify a desktop download before you open it. Windows installers are unsigned,
+so a hash check is the practical integrity check on that platform.
+
+1. Download the installer for the release you intend to install.
+2. Compute its SHA-256 hash with the command for your platform.
+3. Compare that hash with the expected value:
+   - If the release includes [`SHA256SUMS.txt`](https://github.com/layatai/cairn-app/releases/download/v0.6.90/SHA256SUMS.txt),
+     use the matching line in that file. Current Apple Silicon stable
+     [v0.6.90](https://github.com/layatai/cairn-app/releases/tag/v0.6.90)
+     publishes this manifest.
+   - If the release has no `SHA256SUMS.txt`, use GitHub's per-asset SHA-256
+     digest on the release page. Open the release, expand **Assets**, and
+     compare the digest shown for that file. Current Windows, Linux, and Intel
+     Mac packages on [v0.6.85](https://github.com/layatai/cairn-app/releases/tag/v0.6.85)
+     use this path.
+
+### macOS
+
+```bash
+shasum -a 256 Cairn_0.6.90_aarch64.dmg
+# When the release includes SHA256SUMS.txt, compare the hash with that file's
+# matching line, or check only the file you downloaded:
+grep ' Cairn_0.6.90_aarch64.dmg$' SHA256SUMS.txt | shasum -a 256 -c
+```
+
+### Linux
+
+```bash
+sha256sum Cairn_0.6.85_amd64.AppImage
+# When the release includes SHA256SUMS.txt:
+grep ' Cairn_0.6.85_amd64.AppImage$' SHA256SUMS.txt | sha256sum -c
+```
+
+### Windows PowerShell
+
+```powershell
+Get-FileHash -Algorithm SHA256 .\Cairn_0.6.85_x64-setup.exe
+```
+
+`Get-FileHash` prints the hash. Compare it with `SHA256SUMS.txt` when that
+file is present, or with the digest on the GitHub release page.
+
 - Standalone TUI checksums ship in `cairn-tui-checksums.txt` and are verified
   by the installation scripts.
 - Cairn Server checksums ship in `cairn-server-checksums.txt`.

@@ -164,6 +164,7 @@
     <h2>Contents</h2>
     <ol>
       <li><a href="#start">Get started</a></li>
+      <li><a href="#verify">Verify a download</a></li>
       <li><a href="#workbench">The workbench</a></li>
       <li><a href="#history">History &amp; graph</a></li>
       <li><a href="#diffs">Diffs &amp; blame</a></li>
@@ -219,6 +220,26 @@
       <p class="dl-note" data-dl-note hidden></p>
       <p>The published TUI installers still default to latest. On Linux, WSL2, and Windows, set <code>CAIRN_VERSION=v0.6.85</code> until those installer defaults change.</p>
       <p>Cloning names the subfolder from the URL, and you can edit it. For a private HTTPS repository with no cached credentials, Cairn asks for a username and token and retries.</p>
+    </section>
+
+    <section class="chapter" id="verify">
+      <span class="k">Verify a download</span>
+      <h2>Check the installer hash before you open it</h2>
+      <p class="lede">Windows installers are unsigned, so compare the SHA-256 hash of the file you downloaded with a published value before you run it. The same check works for macOS DMGs and Linux packages.</p>
+      <ol class="steps">
+        <li>Download the installer for the release you intend to install.</li>
+        <li>Compute its SHA-256 hash with the command for your platform.</li>
+        <li>Compare that hash with <code>SHA256SUMS.txt</code> when the release includes that file. Current Apple Silicon stable <a href="https://github.com/layatai/cairn-app/releases/tag/v0.6.90">v0.6.90</a> publishes <a href="https://github.com/layatai/cairn-app/releases/download/v0.6.90/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a>. If the release has no manifest, use GitHub's per-asset SHA-256 digest on the release page: open the release, expand <span class="ui">Assets</span>, and compare the digest shown for that file. Current Windows, Linux, and Intel Mac packages on <a href="https://github.com/layatai/cairn-app/releases/tag/v0.6.85">v0.6.85</a> use this path.</li>
+      </ol>
+      <h3>macOS</h3>
+      <p><code>shasum -a 256 Cairn_0.6.90_aarch64.dmg</code></p>
+      <p>When the release includes <code>SHA256SUMS.txt</code>, compare the hash with that file's matching line, or run <code>grep ' Cairn_0.6.90_aarch64.dmg$' SHA256SUMS.txt | shasum -a 256 -c</code> in the download folder.</p>
+      <h3>Linux</h3>
+      <p><code>sha256sum Cairn_0.6.85_amd64.AppImage</code></p>
+      <p>When the release includes <code>SHA256SUMS.txt</code>, compare the hash with that file's matching line, or run <code>grep ' Cairn_0.6.85_amd64.AppImage$' SHA256SUMS.txt | sha256sum -c</code>.</p>
+      <h3>Windows</h3>
+      <p><code>Get-FileHash -Algorithm SHA256 .\Cairn_0.6.85_x64-setup.exe</code></p>
+      <p><code>Get-FileHash</code> prints the hash. Compare it with <code>SHA256SUMS.txt</code> when that file is present, or with the digest on the GitHub release page.</p>
     </section>
 
     <section class="chapter" id="workbench">
