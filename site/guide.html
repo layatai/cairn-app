@@ -107,6 +107,11 @@
   table.keys { width: 100%; border-collapse: collapse; font-size: 14px; margin: 12px 0; }
   table.keys td { padding: 8px 10px; border-bottom: 1px solid var(--border); color: var(--ink-2); vertical-align: top; }
   table.keys td:first-child { width: 42%; }
+  table.dl-table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 12px 0 18px; }
+  table.dl-table th, table.dl-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); color: var(--ink-2); text-align: left; vertical-align: top; }
+  table.dl-table th { color: var(--ink); font-weight: 600; }
+  .dl-note { margin: 10px 0 0; color: var(--ink-2); font-size: 14px; }
+  .dl-note[hidden] { display: none; }
 
   .cta { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 28px; text-align: center; }
   .cta h2 { margin-top: 0; }
@@ -127,6 +132,10 @@
     .chapter h2 { font-size: 24px; }
     figure.narrow img, figure.mid img { max-width: 100%; }
     table.keys td:first-child { width: 48%; }
+    table.dl-table, table.dl-table thead, table.dl-table tbody, table.dl-table tr, table.dl-table th, table.dl-table td { display: block; }
+    table.dl-table thead { display: none; }
+    table.dl-table td { border-bottom: 0; padding: 2px 0; }
+    table.dl-table tr { border-bottom: 1px solid var(--border); padding: 10px 0; }
   }
 </style>
 </head>
@@ -140,7 +149,7 @@
   <div class="nav-actions">
     <a class="nav-link hide-sm" href="./">Home</a>
     <a class="nav-link hide-sm" href="https://github.com/layatai/cairn-app" target="_blank" rel="noopener">GitHub</a>
-    <a class="nav-dl" href="https://github.com/layatai/cairn-app/releases/latest" target="_blank" rel="noopener">↓ Download</a>
+    <a class="nav-dl" data-dl="auto" href="https://github.com/layatai/cairn-app/releases" target="_blank" rel="noopener">↓ Download</a>
   </div>
 </nav>
 
@@ -183,7 +192,7 @@
       <h2>From download to your first repository</h2>
       <p class="lede">Cairn runs locally and has no account to create. It uses the <code>git</code> already on your machine, so your SSH keys, credential helpers and <code>~/.ssh/config</code> work as they do in your terminal.</p>
       <ol class="steps">
-        <li>Download the desktop app for macOS, Windows, or Linux from <a href="https://github.com/layatai/cairn-app/releases/latest" target="_blank" rel="noopener">Releases</a>. macOS has separate signed and notarized DMGs for Apple Silicon and Intel. Windows has x64 and ARM64 installers; if SmartScreen warns you, click <span class="ui">More info → Run anyway</span>. Linux has x64 and ARM64 AppImage, deb, and rpm packages.</li>
+        <li>Download the desktop app for your platform from the table below, or from <a href="https://github.com/layatai/cairn-app/releases" target="_blank" rel="noopener">Releases</a>. Each platform uses the newest stable release that actually includes a package for it. macOS has signed and notarized DMGs: architecture-specific files when a release ships them, or a universal DMG when that is what the release provides. Windows has x64 and ARM64 installers; if SmartScreen warns you, click <span class="ui">More info → Run anyway</span>. Linux has x64 and ARM64 AppImage, deb, and rpm packages.</li>
         <li>On first launch you land on the <span class="ui">Welcome</span> tab: <span class="ui">Open Repository</span>, <span class="ui">Clone</span> and <span class="ui">Initialize</span> sit at the top, with your <span class="ui">Setup Progress</span>, <span class="ui">Git Identity</span> and recent repositories below.</li>
         <li>Open <span class="ui">Open Full Setup Wizard</span> (or run <span class="ui">Setup Wizard…</span> from the command palette). It checks Git, the agent CLIs (Claude Code, Codex, Gemini, opencode, aider), <code>gh</code>/<code>glab</code> and your editor, and says how to install anything missing.</li>
         <li>Open a repository with <kbd>⌘O</kbd>, or use the <span class="ui">Repository</span> menu in the toolbar: <span class="ui">Open Repository…</span>, <span class="ui">Clone Repository…</span>, <span class="ui">Initialize Repository…</span>, <span class="ui">Manage Remotes…</span>, <span class="ui">Publish Repository…</span>, <span class="ui">Refresh</span> and a list of recent repositories.</li>
@@ -192,6 +201,23 @@
         <img src="screenshots/welcome.jpg" width="1600" height="1339" alt="Cairn Welcome tab with Open Repository, Clone and Initialize buttons, setup progress, git identity and a list of setup sections" loading="lazy" decoding="async" />
         <figcaption>The Welcome tab. Tick "Open the most recent repository on startup" to skip it next time.</figcaption>
       </figure>
+      <p>The latest stable release is <a href="https://github.com/layatai/cairn-app/releases/tag/v0.6.90">v0.6.90</a>, which currently ships Apple Silicon macOS only. Windows, Linux, and Intel Mac currently use <a href="https://github.com/layatai/cairn-app/releases/tag/v0.6.85">v0.6.85</a>. If this page offers an older version than latest, it says so next to the download button. Preview builds such as v0.6.95, which ships <code>Cairn_0.6.95_universal.dmg</code>, stay on the releases page and are not the default download.</p>
+      <table class="dl-table">
+        <thead><tr><th>Platform</th><th>Available version</th><th>Package</th></tr></thead>
+        <tbody>
+          <tr><td>macOS Apple Silicon</td><td>v0.6.90</td><td><a href="https://github.com/layatai/cairn-app/releases/download/v0.6.90/Cairn_0.6.90_aarch64.dmg">Cairn_0.6.90_aarch64.dmg</a></td></tr>
+          <tr><td>macOS Intel</td><td>v0.6.85</td><td><a href="https://github.com/layatai/cairn-app/releases/download/v0.6.85/Cairn_0.6.85_x64.dmg">Cairn_0.6.85_x64.dmg</a></td></tr>
+          <tr><td>Windows x64</td><td>v0.6.85</td><td><a href="https://github.com/layatai/cairn-app/releases/download/v0.6.85/Cairn_0.6.85_x64-setup.exe">setup.exe</a> or <a href="https://github.com/layatai/cairn-app/releases/download/v0.6.85/Cairn_0.6.85_x64_en-US.msi">MSI</a></td></tr>
+          <tr><td>Windows ARM64</td><td>v0.6.85</td><td><a href="https://github.com/layatai/cairn-app/releases/download/v0.6.85/Cairn_0.6.85_arm64-setup.exe">setup.exe</a> or <a href="https://github.com/layatai/cairn-app/releases/download/v0.6.85/Cairn_0.6.85_arm64_en-US.msi">MSI</a></td></tr>
+          <tr><td>Linux x64</td><td>v0.6.85</td><td><a href="https://github.com/layatai/cairn-app/releases/download/v0.6.85/Cairn_0.6.85_amd64.AppImage">AppImage</a>, <a href="https://github.com/layatai/cairn-app/releases/download/v0.6.85/Cairn_0.6.85_amd64.deb">deb</a>, or <a href="https://github.com/layatai/cairn-app/releases/download/v0.6.85/Cairn-0.6.85-1.x86_64.rpm">rpm</a></td></tr>
+          <tr><td>Linux ARM64</td><td>v0.6.85</td><td><a href="https://github.com/layatai/cairn-app/releases/download/v0.6.85/Cairn_0.6.85_aarch64.AppImage">AppImage</a>, <a href="https://github.com/layatai/cairn-app/releases/download/v0.6.85/Cairn_0.6.85_arm64.deb">deb</a>, or <a href="https://github.com/layatai/cairn-app/releases/download/v0.6.85/Cairn-0.6.85-1.aarch64.rpm">rpm</a></td></tr>
+          <tr><td>TUI macOS</td><td>v0.6.90</td><td><a href="https://github.com/layatai/cairn-app/releases/download/v0.6.90/cairn-tui-darwin-universal.tar.gz">cairn-tui-darwin-universal.tar.gz</a></td></tr>
+          <tr><td>TUI Linux / Windows</td><td>v0.6.85</td><td>Linux and Windows TUI archives on the v0.6.85 release</td></tr>
+          <tr><td>Cairn Server</td><td>v0.6.85</td><td>macOS universal and Linux x64/ARM64 tarballs</td></tr>
+        </tbody>
+      </table>
+      <p class="dl-note" data-dl-note hidden></p>
+      <p>The published TUI installers still default to latest. On Linux, WSL2, and Windows, set <code>CAIRN_VERSION=v0.6.85</code> until those installer defaults change.</p>
       <p>Cloning names the subfolder from the URL, and you can edit it. For a private HTTPS repository with no cached credentials, Cairn asks for a username and token and retries.</p>
     </section>
 
@@ -460,7 +486,7 @@
       <ul class="tight">
         <li><strong>Mobile Companion.</strong> Pair your phone in <span class="ui">Settings → Mobile Companion</span>. You get agent notifications, approvals and diffs on your phone.</li>
         <li><strong>Telegram.</strong> In <span class="ui">Settings → Telegram</span>, pair a bot to receive agent updates, answer an agent's questions and continue a chat from Telegram.</li>
-        <li><strong>Cairn in a browser.</strong> <span class="ui">Deploy Cairn Server (SSH)…</span> in the command palette installs the web version on any Docker host you can reach over SSH. It has the same Git tools and terminals. The release also includes <code>cairn-server</code> tarballs for macOS (universal) and Linux (x64 and ARM64), with checksums in <code>cairn-server-checksums.txt</code>.</li>
+        <li><strong>Cairn in a browser.</strong> <span class="ui">Deploy Cairn Server (SSH)…</span> in the command palette installs the web version on any Docker host you can reach over SSH. It has the same Git tools and terminals. v0.6.85 includes <code>cairn-server</code> tarballs for macOS (universal) and Linux (x64 and ARM64), with checksums in <code>cairn-server-checksums.txt</code>. Latest stable v0.6.90 does not ship those server packages.</li>
       </ul>
     </section>
 
@@ -522,7 +548,8 @@
     <section class="cta">
       <h2>Ready to try it?</h2>
       <p style="color:var(--ink-2)">Free, with no account. Uses your own agents. Notarized on macOS.</p>
-      <a class="pill primary" href="https://github.com/layatai/cairn-app/releases/latest" target="_blank" rel="noopener">⤓ Download Cairn — free</a>
+      <a class="pill primary" data-dl="auto" data-dl-label href="https://github.com/layatai/cairn-app/releases" target="_blank" rel="noopener">⤓ Download Cairn — free</a>
+      <p class="dl-note" data-dl-note hidden></p>
       <a class="pill ghost" href="./">Back to the overview</a>
     </section>
   </main>
@@ -530,7 +557,7 @@
 
 <footer>
   <span>© Cairn</span>
-  <span><a href="./">Home</a> · <a href="https://github.com/layatai/cairn-app" target="_blank" rel="noopener">GitHub</a> · <a href="https://github.com/layatai/cairn-app/releases/latest" target="_blank" rel="noopener">Releases &amp; changelog</a></span>
+  <span><a href="./">Home</a> · <a href="https://github.com/layatai/cairn-app" target="_blank" rel="noopener">GitHub</a> · <a href="https://github.com/layatai/cairn-app/releases" target="_blank" rel="noopener">Releases &amp; changelog</a></span>
 </footer>
 
 <script>
@@ -543,6 +570,120 @@
     }
   }, { rootMargin: '-30% 0px -60% 0px' });
   document.querySelectorAll('.chapter').forEach(s => io.observe(s));
+
+  // Same per-platform stable fallback as the homepage. Preview releases stay
+  // off the default download path.
+  const RELEASES_LATEST_API = 'https://api.github.com/repos/layatai/cairn-app/releases/latest';
+  const RELEASES_LIST_API = 'https://api.github.com/repos/layatai/cairn-app/releases?per_page=20';
+  const FALLBACK = {
+    latest: 'v0.6.90',
+    macArm: { tag: 'v0.6.90', url: 'https://github.com/layatai/cairn-app/releases/download/v0.6.90/Cairn_0.6.90_aarch64.dmg' },
+    macX64: { tag: 'v0.6.85', url: 'https://github.com/layatai/cairn-app/releases/download/v0.6.85/Cairn_0.6.85_x64.dmg' },
+    winArm: { tag: 'v0.6.85', url: 'https://github.com/layatai/cairn-app/releases/download/v0.6.85/Cairn_0.6.85_arm64-setup.exe' },
+    winX64: { tag: 'v0.6.85', url: 'https://github.com/layatai/cairn-app/releases/download/v0.6.85/Cairn_0.6.85_x64-setup.exe' },
+    linuxArm: { tag: 'v0.6.85', url: 'https://github.com/layatai/cairn-app/releases/download/v0.6.85/Cairn_0.6.85_aarch64.AppImage' },
+    linuxX64: { tag: 'v0.6.85', url: 'https://github.com/layatai/cairn-app/releases/download/v0.6.85/Cairn_0.6.85_amd64.AppImage' },
+  };
+  const ua = navigator.userAgent || '';
+  const platform = navigator.platform || '';
+  const isIOS = /iPhone|iPad|iPod/i.test(ua)
+    || ((/Mac/.test(ua) || /Mac/.test(platform)) && navigator.maxTouchPoints > 1);
+  const isMac = !isIOS && (/Mac/.test(ua) || /Mac/.test(platform));
+  const isWin = /Win/.test(ua) || /Win/.test(platform);
+  const isLinux = !isIOS && /Linux/.test(ua) && !/Android/.test(ua) && !isMac;
+  function archFrom(value) {
+    const name = String(value || '').toLowerCase();
+    if (name === 'arm' || name === 'arm64' || name === 'aarch64') return 'arm';
+    if (name === 'x86' || name === 'x86_64' || name === 'amd64') return 'x64';
+    return null;
+  }
+  function archFromUa() {
+    if (/aarch64|arm64/i.test(ua)) return 'arm';
+    if (/x86_64|win64|wow64|amd64/i.test(ua)) return 'x64';
+    return null;
+  }
+  async function detectArch() {
+    try {
+      if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+        const hints = await navigator.userAgentData.getHighEntropyValues(['architecture']);
+        const arch = archFrom(hints.architecture);
+        if (arch) return arch;
+      }
+    } catch (e) {}
+    return archFromUa();
+  }
+  function pickAsset(assets, pattern) {
+    const hit = (assets || []).find((asset) => pattern.test(asset.name));
+    return hit ? hit.browser_download_url : null;
+  }
+  function pickMacDmg(assets, arch) {
+    if (arch === 'arm') return pickAsset(assets, /_aarch64\.dmg$/i) || pickAsset(assets, /_universal\.dmg$/i);
+    if (arch === 'x64') return pickAsset(assets, /_x64\.dmg$/i) || pickAsset(assets, /_universal\.dmg$/i);
+    return pickAsset(assets, /_universal\.dmg$/i);
+  }
+  function assetFor(assets, arch) {
+    if (isMac) return pickMacDmg(assets, arch);
+    if (isWin && arch === 'arm') return pickAsset(assets, /_arm64-setup\.exe$/i);
+    if (isWin && arch === 'x64') return pickAsset(assets, /_x64-setup\.exe$/i);
+    if (isLinux && arch === 'arm') return pickAsset(assets, /_aarch64\.AppImage$/i);
+    if (isLinux && arch === 'x64') return pickAsset(assets, /_amd64\.AppImage$/i);
+    return null;
+  }
+  function fallbackFor(arch) {
+    if (isMac && arch === 'arm') return FALLBACK.macArm;
+    if (isMac && arch === 'x64') return FALLBACK.macX64;
+    if (isWin && arch === 'arm') return FALLBACK.winArm;
+    if (isWin && arch === 'x64') return FALLBACK.winX64;
+    if (isLinux && arch === 'arm') return FALLBACK.linuxArm;
+    if (isLinux && arch === 'x64') return FALLBACK.linuxX64;
+    return null;
+  }
+  function applyDownload(url, tag, latestTag) {
+    if (!url) return;
+    document.querySelectorAll('[data-dl="auto"]').forEach((a) => { a.href = url; });
+    if (tag && latestTag && tag !== latestTag) {
+      const version = tag.replace(/^v/, '');
+      const latest = latestTag.replace(/^v/, '');
+      document.querySelectorAll('[data-dl-label]').forEach((a) => {
+        a.textContent = '⤓ Download ' + version + ' — free';
+      });
+      const note = 'This download is Cairn ' + version + '. Latest stable is ' + latest + ', which does not include a package for this platform.';
+      document.querySelectorAll('[data-dl-note]').forEach((el) => {
+        el.hidden = false;
+        el.textContent = note;
+      });
+    }
+  }
+  function findStableAsset(releases, arch) {
+    for (const rel of releases || []) {
+      if (!rel || rel.draft || rel.prerelease) continue;
+      const url = assetFor(rel.assets, arch);
+      if (url) return { url, tag: rel.tag_name };
+    }
+    return null;
+  }
+  Promise.all([
+    detectArch(),
+    fetch(RELEASES_LATEST_API).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+  ]).then(async ([arch, latest]) => {
+    const latestTag = (latest && latest.tag_name) || FALLBACK.latest;
+    let chosen = null;
+    if (latest && !latest.draft && !latest.prerelease) {
+      const url = assetFor(latest.assets, arch);
+      if (url) chosen = { url, tag: latest.tag_name };
+    }
+    if (!chosen) {
+      const releases = await fetch(RELEASES_LIST_API).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+      chosen = findStableAsset(releases, arch);
+    }
+    if (!chosen) chosen = fallbackFor(arch);
+    if (chosen) applyDownload(chosen.url, chosen.tag, latestTag);
+  }).catch(() => {
+    detectArch().then((arch) => {
+      const chosen = fallbackFor(arch);
+      if (chosen) applyDownload(chosen.url, chosen.tag, FALLBACK.latest);
+    }).catch(() => {});
+  });
 </script>
 </body>
 </html>
