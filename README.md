@@ -148,10 +148,12 @@ Use a TLS reverse proxy before exposing Cairn beyond localhost.
 
 Repositories live in `cairn-workspace`. Git configuration, agent auth, and
 shell history live in `cairn-home`. Recreating the container with those same
-volume names keeps that data. Save the current `CAIRN_PASS` first; the command
-below reuses it.
+volume names keeps that data. Restore `CAIRN_PASS` from the existing container
+before stopping it, and abort if that value is empty.
 
 ```bash
+CAIRN_DOCKER_PASSWORD="$(docker inspect cairn --format '{{range .Config.Env}}{{println .}}{{end}}' | sed -n 's/^CAIRN_PASS=//p')"
+test -n "$CAIRN_DOCKER_PASSWORD" || { echo "CAIRN_PASS is missing from the existing cairn container" >&2; exit 1; }
 docker pull docker.io/layatai/cairn-web:0.6.66
 docker stop cairn
 docker rm cairn
