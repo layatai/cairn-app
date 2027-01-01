@@ -30,7 +30,7 @@
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
   "description": "The native Git client with AI code review built in — review your working changes with your own agents and fix them in one click, before you push.",
   "screenshot": "https://layatai.github.io/cairn-app/screenshot.png",
-  "downloadUrl": "https://github.com/layatai/cairn-app/releases/latest",
+  "downloadUrl": "https://layatai.github.io/cairn-app/#downloads",
   "url": "https://layatai.github.io/cairn-app/"
 }
 </script>
@@ -137,6 +137,9 @@
 
   /* objection microcopy under the download CTA */
   .trust { font-family: var(--font-mono); font-size: 12.5px; color: var(--ink-3); letter-spacing: .3px; }
+  .dl-note { margin: 0; max-width: 36em; color: var(--amber); font-size: 13.5px; line-height: 1.45; text-align: center; }
+  .dl-note[hidden] { display: none; }
+  #features .dl-note { text-align: left; }
 
   .cta-row { display: flex; gap: 14px; margin-top: 8px; }
   .pill { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 44px; padding: 13px 22px; border-radius: 12px; font-weight: 600; font-size: 17px; }
@@ -425,6 +428,13 @@
   .faq p { margin: 0; color: var(--ink-2); font-size: 15px; line-height: 1.6; }
   .page-cta { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 0 0 10px; }
   .page-content .trust { margin-bottom: 64px; }
+  .downloads-section { margin: 0 0 64px; scroll-margin-top: 92px; }
+  .downloads-section p { color: var(--ink-2); font-size: 15px; line-height: 1.6; }
+  .downloads-section a, .faq a { color: var(--accent-ink); }
+  .dl-table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 16px 0; }
+  .dl-table th, .dl-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); color: var(--ink-2); text-align: left; vertical-align: top; }
+  .dl-table th { color: var(--ink); font-weight: 600; }
+  .dl-table a { color: var(--accent-ink); }
   .install-section { margin: 0 0 64px; scroll-margin-top: 92px; }
   .install-lead { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(250px, .85fr); gap: 28px; align-items: start; margin-bottom: 18px; }
   .install-lead h2 { margin: 0; max-width: 620px; }
@@ -445,6 +455,10 @@
   @media (max-width: 820px) {
     .install-lead, .install-grid { grid-template-columns: 1fr; }
     .install-lead { gap: 10px; }
+    .dl-table, .dl-table thead, .dl-table tbody, .dl-table tr, .dl-table th, .dl-table td { display: block; }
+    .dl-table thead { display: none; }
+    .dl-table td { border-bottom: 0; padding: 2px 0; }
+    .dl-table tr { border-bottom: 1px solid var(--border); padding: 10px 0; }
   }
   .page-foot {
     display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
@@ -476,7 +490,7 @@
     <a class="nav-link" href="#terminal">Terminal UI</a>
     <a class="nav-link" href="https://github.com/layatai/cairn-app" target="_blank" rel="noopener">GitHub</a>
   </div>
-  <a class="nav-dl" id="navDl" data-dl="auto" href="https://github.com/layatai/cairn-app/releases/latest" target="_blank" rel="noopener">↓ Download</a>
+  <a class="nav-dl" id="navDl" data-dl="auto" href="https://github.com/layatai/cairn-app/releases" target="_blank" rel="noopener">↓ Download</a>
 </nav>
 <div class="stage" id="stage">
 
@@ -659,9 +673,10 @@
     <p class="tagline"><span class="hl">AI code review, built into Git.</span> Review your working changes with the agents you already run — and fix them in one click, before you push. Native speed, your machine.</p>
     <div class="kicker">Desktop and terminal UI on macOS, Windows, and Linux</div>
     <div class="cta-row">
-      <a class="pill primary" data-dl="auto" data-dl-label href="https://github.com/layatai/cairn-app/releases/latest" target="_blank" rel="noopener">⤓ Download — free</a>
+      <a class="pill primary" data-dl="auto" data-dl-label href="https://github.com/layatai/cairn-app/releases" target="_blank" rel="noopener">⤓ Download — free</a>
       <a class="pill ghost" id="tourBtn" href="#stage">Take the 60-second tour ↓</a>
     </div>
+    <p class="dl-note" data-dl-note hidden></p>
     <div class="trust">Your own AI agents · No account · No telemetry · Notarized on macOS · Free</div>
   </div>
 
@@ -674,11 +689,12 @@
          alt="Cairn — commit graph, commit details, inline diff, and an AI agent session in the built-in terminal" />
     <div class="shot-cap">The actual app — not a mockup.</div>
     <div class="cta-row">
-      <a class="pill primary" id="ctaDl" data-dl="auto" data-dl-label href="https://github.com/layatai/cairn-app/releases/latest" target="_blank" rel="noopener">⤓ Download — free</a>
+      <a class="pill primary" id="ctaDl" data-dl="auto" data-dl-label href="https://github.com/layatai/cairn-app/releases" target="_blank" rel="noopener">⤓ Download — free</a>
       <a class="pill ghost" href="#terminal">Install the terminal UI</a>
     </div>
+    <p class="dl-note" data-dl-note hidden></p>
     <div class="trust">Your own AI agents · No account · No telemetry · Notarized on macOS · Free</div>
-    <a class="url" href="https://github.com/layatai/cairn-app/releases/latest" target="_blank" rel="noopener" style="text-decoration:none">Open releases &amp; changelog on GitHub →</a>
+    <a class="url" href="https://github.com/layatai/cairn-app/releases" target="_blank" rel="noopener" style="text-decoration:none">Open releases &amp; changelog on GitHub →</a>
   </div>
 
 <!-- provides the scroll distance that drives the story -->
@@ -702,6 +718,24 @@
       <article class="feat"><span class="k">Terminal UI</span><h3>Detach now. Resume anywhere.</h3><p>Run Cairn from a repository, detach without stopping the process, and reconnect later. Agent-native recovery keeps supported conversations resumable after a host restart.</p></article>
     </div>
 
+    <section class="downloads-section" id="downloads">
+      <h2>Download the desktop app</h2>
+      <p>Each platform uses the newest stable release that actually includes a package for that platform. The latest stable release is currently <a href="https://github.com/layatai/cairn-app/releases/tag/v0.6.90">v0.6.90</a>, which ships Apple Silicon macOS only. Windows, Linux, and Intel Mac currently use <a href="https://github.com/layatai/cairn-app/releases/tag/v0.6.85">v0.6.85</a>. The page checks the GitHub releases API and falls back to these documented packages if the API is unavailable. Preview builds such as v0.6.95, which ships <code>Cairn_0.6.95_universal.dmg</code>, stay on the <a href="https://github.com/layatai/cairn-app/releases">releases</a> page.</p>
+      <p class="dl-note" data-dl-note hidden></p>
+      <table class="dl-table">
+        <thead><tr><th>Platform</th><th>Available version</th><th>Package</th></tr></thead>
+        <tbody>
+          <tr><td>macOS Apple Silicon</td><td>v0.6.90</td><td><a href="https://github.com/layatai/cairn-app/releases/download/v0.6.90/Cairn_0.6.90_aarch64.dmg">Cairn_0.6.90_aarch64.dmg</a></td></tr>
+          <tr><td>macOS Intel</td><td>v0.6.85</td><td><a href="https://github.com/layatai/cairn-app/releases/download/v0.6.85/Cairn_0.6.85_x64.dmg">Cairn_0.6.85_x64.dmg</a></td></tr>
+          <tr><td>Windows x64</td><td>v0.6.85</td><td><a href="https://github.com/layatai/cairn-app/releases/download/v0.6.85/Cairn_0.6.85_x64-setup.exe">Cairn_0.6.85_x64-setup.exe</a></td></tr>
+          <tr><td>Windows ARM64</td><td>v0.6.85</td><td><a href="https://github.com/layatai/cairn-app/releases/download/v0.6.85/Cairn_0.6.85_arm64-setup.exe">Cairn_0.6.85_arm64-setup.exe</a></td></tr>
+          <tr><td>Linux x64</td><td>v0.6.85</td><td><a href="https://github.com/layatai/cairn-app/releases/download/v0.6.85/Cairn_0.6.85_amd64.AppImage">Cairn_0.6.85_amd64.AppImage</a></td></tr>
+          <tr><td>Linux ARM64</td><td>v0.6.85</td><td><a href="https://github.com/layatai/cairn-app/releases/download/v0.6.85/Cairn_0.6.85_aarch64.AppImage">Cairn_0.6.85_aarch64.AppImage</a></td></tr>
+        </tbody>
+      </table>
+      <p>macOS packages may be architecture-specific DMGs or a universal DMG. If a later stable release ships <code>Cairn_&lt;version&gt;_universal.dmg</code>, Apple Silicon and Intel both use that file. Debian and RPM packages for Linux remain on the matching v0.6.85 release page.</p>
+    </section>
+
     <section class="install-section" id="terminal">
       <div class="install-lead">
         <h2>Cairn, without leaving the terminal</h2>
@@ -724,6 +758,7 @@
         </article>
       </div>
       <div class="install-note"><b>↳</b><span>Run <strong>cairn</strong> in any Git repository. Press <strong>Ctrl+]</strong> to detach; run <strong>cairn</strong> again to reconnect.</span></div>
+      <p>The published installers still default to the latest GitHub release. macOS can use that default, because v0.6.90 includes the Darwin TUI. Linux, WSL2, and Windows currently need <code>CAIRN_VERSION=v0.6.85</code>, because latest does not ship those TUI packages. Changing the installer defaults needs a separate release-side change.</p>
     </section>
 
     <h2>Questions, answered</h2>
@@ -731,7 +766,7 @@
       <h3>Is Cairn free?</h3>
       <p>Yes — free to download and use. No account, no sign-up, no telemetry dashboard to feed.</p>
       <h3>Which platforms does it run on?</h3>
-      <p>The desktop app runs on macOS, Windows, and Linux, on x64 and ARM64. macOS downloads are separate signed and notarized DMGs for Apple Silicon and Intel, plus matching .app archives. Windows downloads are NSIS and MSI installers. Linux downloads are AppImage, deb, and rpm. The terminal UI ships for macOS (universal), Linux (x64 and ARM64), and Windows (x64 and ARM64). The same release includes Cairn Server tarballs for a self-hosted web UI: macOS universal, Linux x64, and Linux ARM64, with checksums.</p>
+      <p>The desktop app runs on macOS, Windows, and Linux, on x64 and ARM64. Apple Silicon currently downloads v0.6.90. Intel Mac, Windows, and Linux currently download v0.6.85, the newest stable release that still includes those packages. macOS downloads are signed and notarized DMGs: architecture-specific files when a release ships them, or a universal DMG when that is what the release provides. Windows downloads are NSIS and MSI installers. Linux downloads are AppImage, deb, and rpm. The terminal UI ships for macOS (universal) on v0.6.90, and for Linux and Windows on v0.6.85. Cairn Server tarballs are on v0.6.85: macOS universal, Linux x64, and Linux ARM64, with checksums. See <a href="#downloads">Download the desktop app</a>.</p>
       <h3>Will Windows warn me on first launch?</h3>
       <p>The Windows installers (x64 and ARM64) aren't code-signed, so SmartScreen may flag them. Click <strong>More info → Run anyway</strong> to continue. The macOS DMGs are signed and notarized by Apple.</p>
       <h3>Does my code leave my machine?</h3>
@@ -741,9 +776,10 @@
     </div>
 
     <div class="page-cta">
-      <a class="pill primary" data-dl="auto" data-dl-label href="https://github.com/layatai/cairn-app/releases/latest" target="_blank" rel="noopener">⤓ Download — free</a>
+      <a class="pill primary" data-dl="auto" data-dl-label href="https://github.com/layatai/cairn-app/releases" target="_blank" rel="noopener">⤓ Download — free</a>
       <a class="pill ghost" href="guide.html">Read the feature guide</a>
     </div>
+    <p class="dl-note" data-dl-note hidden></p>
     <div class="trust">Your own AI agents · No account · No telemetry · Notarized on macOS · Free</div>
 
     <footer class="page-foot">
@@ -751,7 +787,7 @@
       <span>
         <a href="guide.html">Guide</a> ·
         <a href="https://github.com/layatai/cairn-app" target="_blank" rel="noopener">GitHub</a> ·
-        <a href="https://github.com/layatai/cairn-app/releases/latest" target="_blank" rel="noopener">Releases &amp; changelog</a>
+        <a href="https://github.com/layatai/cairn-app/releases" target="_blank" rel="noopener">Releases &amp; changelog</a>
       </span>
     </footer>
   </div>
@@ -902,10 +938,22 @@
     });
   });
 
-  // Point download links at the latest release asset for this machine.
-  // macOS and Windows each ship separate x64 and ARM64 installers, so an
-  // unknown architecture stays on the releases page.
-  const RELEASES_API = 'https://api.github.com/repos/layatai/cairn-app/releases/latest';
+  // Point download links at the newest stable release that has an asset for
+  // this machine. Latest can be a partial release, so a missing asset walks
+  // older stable releases and then a documented fallback. macOS accepts both
+  // architecture-specific and universal DMGs. An unknown architecture stays
+  // on the releases page.
+  const RELEASES_LATEST_API = 'https://api.github.com/repos/layatai/cairn-app/releases/latest';
+  const RELEASES_LIST_API = 'https://api.github.com/repos/layatai/cairn-app/releases?per_page=20';
+  const FALLBACK = {
+    latest: 'v0.6.90',
+    macArm: { tag: 'v0.6.90', url: 'https://github.com/layatai/cairn-app/releases/download/v0.6.90/Cairn_0.6.90_aarch64.dmg' },
+    macX64: { tag: 'v0.6.85', url: 'https://github.com/layatai/cairn-app/releases/download/v0.6.85/Cairn_0.6.85_x64.dmg' },
+    winArm: { tag: 'v0.6.85', url: 'https://github.com/layatai/cairn-app/releases/download/v0.6.85/Cairn_0.6.85_arm64-setup.exe' },
+    winX64: { tag: 'v0.6.85', url: 'https://github.com/layatai/cairn-app/releases/download/v0.6.85/Cairn_0.6.85_x64-setup.exe' },
+    linuxArm: { tag: 'v0.6.85', url: 'https://github.com/layatai/cairn-app/releases/download/v0.6.85/Cairn_0.6.85_aarch64.AppImage' },
+    linuxX64: { tag: 'v0.6.85', url: 'https://github.com/layatai/cairn-app/releases/download/v0.6.85/Cairn_0.6.85_amd64.AppImage' },
+  };
   const ua = navigator.userAgent || '';
   const platform = navigator.platform || '';
   // iPhone/iPad UAs include "like Mac OS X". iPadOS desktop mode reports a Mac
@@ -943,27 +991,80 @@
     return archFromUa();
   }
   function pickAsset(assets, pattern) {
-    const hit = assets.find((asset) => pattern.test(asset.name));
+    const hit = (assets || []).find((asset) => pattern.test(asset.name));
     return hit ? hit.browser_download_url : null;
+  }
+  function pickMacDmg(assets, arch) {
+    if (arch === 'arm') return pickAsset(assets, /_aarch64\.dmg$/i) || pickAsset(assets, /_universal\.dmg$/i);
+    if (arch === 'x64') return pickAsset(assets, /_x64\.dmg$/i) || pickAsset(assets, /_universal\.dmg$/i);
+    return pickAsset(assets, /_universal\.dmg$/i);
+  }
+  function assetFor(assets, arch) {
+    if (isMac) return pickMacDmg(assets, arch);
+    if (isWin && arch === 'arm') return pickAsset(assets, /_arm64-setup\.exe$/i);
+    if (isWin && arch === 'x64') return pickAsset(assets, /_x64-setup\.exe$/i);
+    if (isLinux && arch === 'arm') return pickAsset(assets, /_aarch64\.AppImage$/i);
+    if (isLinux && arch === 'x64') return pickAsset(assets, /_amd64\.AppImage$/i);
+    return null;
+  }
+  function fallbackFor(arch) {
+    if (isMac && arch === 'arm') return FALLBACK.macArm;
+    if (isMac && arch === 'x64') return FALLBACK.macX64;
+    if (isWin && arch === 'arm') return FALLBACK.winArm;
+    if (isWin && arch === 'x64') return FALLBACK.winX64;
+    if (isLinux && arch === 'arm') return FALLBACK.linuxArm;
+    if (isLinux && arch === 'x64') return FALLBACK.linuxX64;
+    return null;
+  }
+  function applyDownload(url, tag, latestTag) {
+    if (!url) return;
+    document.querySelectorAll('[data-dl="auto"]').forEach((a) => { a.href = url; });
+    if (tag && latestTag && tag !== latestTag) {
+      const version = tag.replace(/^v/, '');
+      const latest = latestTag.replace(/^v/, '');
+      setDlLabels('Download ' + version + ' — free');
+      const note = 'This download is Cairn ' + version + '. Latest stable is ' + latest + ', which does not include a package for this platform.';
+      document.querySelectorAll('[data-dl-note]').forEach((el) => {
+        el.hidden = false;
+        el.textContent = note;
+      });
+    }
+  }
+  function findStableAsset(releases, arch) {
+    for (const rel of releases || []) {
+      if (!rel || rel.draft || rel.prerelease) continue;
+      const url = assetFor(rel.assets, arch);
+      if (url) return { url, tag: rel.tag_name };
+    }
+    return null;
   }
 
   Promise.all([
     detectArch(),
-    fetch(RELEASES_API)
+    fetch(RELEASES_LATEST_API)
       .then((r) => (r.ok ? r.json() : null))
       .catch(() => null),
-  ]).then(([arch, rel]) => {
-    if (!rel || !rel.assets) return;
-    let url = null;
-    if (isMac && arch === 'arm') url = pickAsset(rel.assets, /_aarch64\.dmg$/i);
-    else if (isMac && arch === 'x64') url = pickAsset(rel.assets, /_x64\.dmg$/i);
-    else if (isWin && arch === 'arm') url = pickAsset(rel.assets, /_arm64-setup\.exe$/i);
-    else if (isWin && arch === 'x64') url = pickAsset(rel.assets, /_x64-setup\.exe$/i);
-    else if (isLinux && arch === 'arm') url = pickAsset(rel.assets, /_aarch64\.AppImage$/i);
-    else if (isLinux && arch === 'x64') url = pickAsset(rel.assets, /_amd64\.AppImage$/i);
-    if (!url) return;
-    document.querySelectorAll('[data-dl="auto"]').forEach((a) => { a.href = url; });
-  }).catch(() => {});
+  ]).then(async ([arch, latest]) => {
+    const latestTag = (latest && latest.tag_name) || FALLBACK.latest;
+    let chosen = null;
+    if (latest && !latest.draft && !latest.prerelease) {
+      const url = assetFor(latest.assets, arch);
+      if (url) chosen = { url, tag: latest.tag_name };
+    }
+    if (!chosen) {
+      const releases = await fetch(RELEASES_LIST_API)
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null);
+      chosen = findStableAsset(releases, arch);
+    }
+    if (!chosen) chosen = fallbackFor(arch);
+    if (chosen) applyDownload(chosen.url, chosen.tag, latestTag);
+  }).catch(() => {
+    detectArch().then((arch) => {
+      const chosen = fallbackFor(arch);
+      if (chosen) applyDownload(chosen.url, chosen.tag, FALLBACK.latest);
+    }).catch(() => {});
+  });
 </script>
 </body>
 </html>
