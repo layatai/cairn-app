@@ -6,6 +6,9 @@ on:
     paths:
       - "site/**"
       - ".github/workflows/pages.yml"
+      - ".github/workflows/check_site.py"
+      - ".github/workflows/check_downloads.py"
+      - ".github/workflows/advertised-downloads.json"
   workflow_dispatch:
 
 permissions:
@@ -19,7 +22,22 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  verify:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Check internal links, images, JavaScript, and shell syntax
+        run: python3 .github/workflows/check_site.py
+      - name: Verify advertised downloads required for publication
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 .github/workflows/check_downloads.py --mode deploy
+
   deploy:
+    needs: verify
     runs-on: ubuntu-latest
     environment:
       name: github-pages

@@ -1,0 +1,35 @@
+name: Check site links, images, and syntax
+
+on:
+  pull_request:
+    paths:
+      - "site/**"
+      - "README.md"
+      - ".github/workflows/site-check.yml"
+      - ".github/workflows/check_site.py"
+      - ".github/workflows/pages.yml"
+      - ".github/workflows/advertised-downloads.json"
+      - ".github/workflows/check_downloads.py"
+      - ".github/workflows/download-check.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Check internal links, images, JavaScript, and shell syntax
+        run: python3 .github/workflows/check_site.py
+
+  downloads:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Report advertised download availability
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 .github/workflows/check_downloads.py --mode report
